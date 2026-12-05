@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://datr8ce3yriod"]
+
+[ext_resource type="PackedScene" uid="uid://dvfns3p1qd6hk" path="res://monkey.glb" id="1_a202f"]
+
+[sub_resource type="Environment" id="Environment_a202f"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_425mg"]
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ssa66"]
+albedo_color = Color(0.135625, 0.25, 0.0975, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_425mg"]
+size = Vector3(200, 0.01, 200)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_425mg"]
+radius = 1.3232422
+height = 8.970459
+
+[node name="Node3D" type="Node3D" unique_id=1802206039]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=477158561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1296, 476, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1516551253]
+environment = SubResource("Environment_a202f")
+
+[node name="platform" type="StaticBody3D" parent="." unique_id=679312477]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="platform" unique_id=977124705]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.161457, -2.8388653, -0.55148506)
+mesh = SubResource("PlaneMesh_425mg")
+surface_material_override/0 = SubResource("StandardMaterial3D_ssa66")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="platform" unique_id=1869751273]
+shape = SubResource("BoxShape3D_425mg")
+debug_color = Color(0, 0.5948124, 0.69978195, 0.41960785)
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=2038082929]
+
+[node name="hero" parent="CharacterBody3D" unique_id=572062861 instance=ExtResource("1_a202f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8754358, 0, 1.371449)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=2119869339]
+transform = Transform3D(0.9996569, -0.026189175, 0.00060006574, 0.026188277, 0.9996561, 0.0014508757, -0.0006378514, -0.001434665, 0.99999875, 0, 0.334, 0)
+shape = SubResource("CapsuleShape3D_425mg")
+
+[node name="CamersPivot" type="Node3D" parent="CharacterBody3D" unique_id=494709197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 9, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/CamersPivot" unique_id=2114069291]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -2, 0)
